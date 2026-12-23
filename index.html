@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David A. Rejas Benavides | Portafolio Docente Virtual</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter y Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0b1120',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-navy-900 text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col">
+
+    <!-- ========================================================= -->
+    <!-- BARRA DE NAVEGACIÓN FIJA (HEADER)                         -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-50 bg-navy-900/90 backdrop-blur-md border-b border-navy-700/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Marca personal -->
+                <a href="#inicio" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center text-white font-display font-bold text-sm shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                        DR
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-display font-bold text-sm sm:text-base text-white tracking-tight">David Rejas</span>
+                        <span class="text-[11px] text-slate-400">Docente & Especialista TIC</span>
+                    </div>
+                </a>
+
+                <!-- Menú de navegación (Escritorio) -->
+                <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
+                    <button data-tab="sobre-mi" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-white bg-navy-800 transition-colors">Sobre mí</button>
+                    <button data-tab="formacion" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 transition-colors">Formación académica</button>
+                    <button data-tab="experiencia" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 transition-colors">Experiencia laboral</button>
+                    <button data-tab="galeria" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 transition-colors">Galería</button>
+                    <button data-tab="proyectos" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-800 transition-colors">Proyectos</button>
+                </nav>
+
+                <!-- Botón CV + Botón menú móvil -->
+                <div class="flex items-center gap-2">
+                    <a href="https://drive.google.com/file/d/1XOX_xQA5Y6v5BdkKvi_UWgoZMpbJQ2Uo/view?usp=sharing"
+                       target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-all shadow-md shadow-blue-600/20">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Ver CV (PDF)
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Abrir menú"
+                            class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-navy-800 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú móvil desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-800 border-b border-navy-700 px-4 pt-2 pb-4 space-y-1">
+            <button data-tab="sobre-mi" class="nav-tab mobile-link w-full text-left block px-3 py-2.5 rounded-lg text-sm font-medium text-white bg-navy-700/60">Sobre mí</button>
+            <button data-tab="formacion" class="nav-tab mobile-link w-full text-left block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-700">Formación académica</button>
+            <button data-tab="experiencia" class="nav-tab mobile-link w-full text-left block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-700">Experiencia laboral</button>
+            <button data-tab="galeria" class="nav-tab mobile-link w-full text-left block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-700">Galería</button>
+            <button data-tab="proyectos" class="nav-tab mobile-link w-full text-left block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-navy-700">Proyectos</button>
+        </div>
+    </header>
+
+    <main id="inicio" class="flex-grow">
+        <!-- ========================================================= -->
+        <!-- PANTALLA PRINCIPAL: SOBRE MÍ                              -->
+        <!-- ========================================================= -->
+        <section id="sobre-mi" class="tab-section py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-navy-700/60 bg-gradient-to-b from-navy-950/60 to-navy-900 min-h-[calc(100vh-140px)] flex items-center">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Columna de texto (Sobre mí) -->
+                    <div class="lg:col-span-7 order-2 lg:order-1">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-bold uppercase tracking-widest text-blue-400 mb-4">
+                            Sobre mí
+                        </span>
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight mb-2">
+                            David A. Rejas Benavides
+                        </h1>
+                        <p class="text-sm sm:text-base font-medium text-teal-400 mb-6">
+                            Docente de Educación Artística · Especialista en Notación Musical Digital y TIC
+                        </p>
+
+                        <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                            <p>
+                                Soy <strong class="text-white">Bachiller en Educación, Arte y Cultura por la Escuela Nacional Superior de Folklore “José María Arguedas”</strong> y cuento con estudios de maestría en <em>Integración e Innovación Educativa de las Tecnologías de la Información y Comunicación</em> por la <strong class="text-white">Pontificia Universidad Católica del Perú (PUCP)</strong>.
+                            </p>
+                            <p>
+                                A lo largo de mi trayectoria he liderado equipos, gestionado proyectos culturales y desarrollado procesos de formación artística en programas del Ministerio de Educación como <strong class="text-white">“Orquestando”</strong> y <strong class="text-white">“Expresarte”</strong>. En el ámbito superior, me he desempeñado como docente de informática musical y facilitador de talleres enfocados en la integración del arte y la tecnología.
+                            </p>
+                            <p>
+                                Cuento con sólidas competencias en <strong class="text-white">TIC aplicadas a la educación, notación musical digital, diseño de recursos virtuales e inteligencia artificial generativa</strong> para la planificación curricular, impulsando siempre el trabajo colaborativo y orientado a objetivos.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 flex flex-wrap items-center gap-3">
+                            <a href="https://drive.google.com/file/d/1XOX_xQA5Y6v5BdkKvi_UWgoZMpbJQ2Uo/view?usp=sharing"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-600/20">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                Ver CV completo (PDF)
+                            </a>
+                            <button onclick="switchTab('formacion')"
+                               class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-navy-700 font-semibold text-sm transition-all">
+                                Ver formación académica
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Columna de foto de perfil -->
+                    <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
+                        <div class="relative">
+                            <div class="absolute -inset-1.5 rounded-3xl bg-gradient-to-br from-blue-500/40 to-teal-400/30 blur-lg opacity-70"></div>
+                            <img src="https://i.postimg.cc/Wzvqq5Rc/Retrato-corporativo-con-traje-gris.png"
+                                 alt="David A. Rejas Benavides"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/400x400/1e293b/60a5fa?text=David+Rejas';"
+                                 class="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 object-cover object-top rounded-3xl border-2 border-navy-700 shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN FORMACIÓN ACADÉMICA                               -->
+        <!-- ========================================================= -->
+        <section id="formacion" class="tab-section hidden py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-navy-700/60 bg-navy-950/40 min-h-[calc(100vh-140px)]">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Respaldo académico</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Formación académica</h2>
+                </div>
+            </div>
+                <div class="relative border-l-2 border-navy-700 ml-3 space-y-8">
+                    <!-- Puesto 1: 2022 - 2026 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-600 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-500/15 text-blue-400 text-xs font-bold mb-2">2022 – 2026</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Promotor Cultural</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">MINEDU – Unidad de Gestión Educativa Local N° 04</p>
+                            <p class="text-sm text-slate-300">Promotor cultural en la actividad educativa complementaria Expresarte – Núcleo 2050 República de Argentina (Primaria – Secundaria).</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 2: 2025 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-teal-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-teal-500/15 text-teal-400 text-xs font-bold mb-2">2025</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Facilitador</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">Organización Internacional Promotora de la Educación a través de las Bandas de Música – PRO BANDAS</p>
+                            <p class="text-sm text-slate-300">Facilitador en “Notación musical asistida por ordenador – MuseScore”.</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 3: 2024 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-500/15 text-blue-400 text-xs font-bold mb-2">2024</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Docente</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">Instituto de Educación Superior Tecnológico Público del Ejército – ETE “Sgto. 2do Fernando Lores Tenazoa”</p>
+                            <p class="text-sm text-slate-300">Docente de informática musical.</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 4: 2023 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-teal-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-teal-500/15 text-teal-400 text-xs font-bold mb-2">2023</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Docente</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">Escuela Nacional Superior de Folklore “José María Arguedas”</p>
+                            <p class="text-sm text-slate-300">Dirección artística en “Notación musical asistida por computador”.</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 5: 2022 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-500/15 text-blue-400 text-xs font-bold mb-2">2022</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Docente</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">Instituto de Educación Superior Tecnológico Público del Ejército – ETE “Sgto. 2do Fernando Lores Tenazoa”</p>
+                            <p class="text-sm text-slate-300">Docente de informática musical.</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 6: 2022 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-700 text-slate-300 text-xs font-bold mb-2">2022</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Educador Musical</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">Instituto de Educación Superior Pedagógico Público “María Madre”</p>
+                            <p class="text-sm text-slate-300">Enseñanza de técnica e interpretación de instrumentos musicales en el taller de música a docentes en formación de nivel inicial y primaria.</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 7: 2021 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-700 text-slate-300 text-xs font-bold mb-2">2021</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Promotor Cultural</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">MINEDU – Unidad de Gestión Educativa Local N° 03</p>
+                            <p class="text-sm text-slate-300">Promotor cultural en la actividad educativa complementaria Expresarte – Núcleo 1148 Juana Infantes Vera (Primaria – Secundaria).</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 8: 2020 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-700 text-slate-300 text-xs font-bold mb-2">2020</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Docente</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">Escuela Nacional Superior de Folklore “José María Arguedas”</p>
+                            <p class="text-sm text-slate-300">Docente del laboratorio de informática musical: “Notación musical con MuseScore”.</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 9: 2020 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-700 text-slate-300 text-xs font-bold mb-2">2020</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Docente</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">Escuela Nacional Superior de Folklore “José María Arguedas”</p>
+                            <p class="text-sm text-slate-300">Docente del laboratorio de informática musical: “Edición de audio con Sound Forge”.</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 10: 2020 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-700 text-slate-300 text-xs font-bold mb-2">2020</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Educador Musical</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">I. E. P. Avantgard College</p>
+                            <p class="text-sm text-slate-300">Enseñanza de teoría musical, lectura musical, entrenamiento auditivo, técnica e interpretación de instrumentos musicales (Primaria – Secundaria).</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 11: 2020 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-700 text-slate-300 text-xs font-bold mb-2">2020</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Capacitador</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">Universidad Nacional del Centro del Perú – PERUBANDAS</p>
+                            <p class="text-sm text-slate-300">Notación musical y preparación de partituras usando Finale®.</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Sobre mí</h2>
+                </div>
+
+                <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-4xl">
+                    <p>
+                        Soy <strong class="text-white">Bachiller en Educación, Arte y Cultura por la Escuela Nacional Superior de Folklore “José María Arguedas”</strong> y cuento con estudios de maestría en <em>Integración e Innovación Educativa de las Tecnologías de la Información y Comunicación</em> por la <strong class="text-white">Pontificia Universidad Católica del Perú (PUCP)</strong>.
+                    </p>
+                    <p>
+                        A lo largo de mi trayectoria he liderado equipos, gestionado proyectos culturales y desarrollado procesos de formación artística en programas del Ministerio de Educación como <strong class="text-white">“Orquestando”</strong> y <strong class="text-white">“Expresarte”</strong>. En el ámbito superior, me he desempeñado como docente de informática musical y facilitador de talleres enfocados en la integración del arte y la tecnología.
+                    </p>
+                    <p>
+                        Cuento con sólidas competencias en <strong class="text-white">TIC aplicadas a la educación, notación musical digital, diseño de recursos virtuales e inteligencia artificial generativa</strong> para la planificación curricular, impulsando siempre el trabajo colaborativo y orientado a objetivos.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN FORMACIÓN PROFESIONAL                             -->
+        <!-- ========================================================= -->
+        <section id="formacion" class="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-navy-700/60 bg-navy-950/40">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Respaldo académico</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Formación profesional</h2>
+                </div>
+
+                <!-- Estudios principales -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+                    <article class="p-6 rounded-2xl bg-navy-800 border border-navy-700 hover:border-blue-500/60 transition-colors">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-400 text-xs font-bold mb-4">2017 – 2018</span>
+                        <h3 class="font-bold text-white text-base leading-snug mb-2">
+                            Maestría en “Integración e Innovación Educativa de las Tecnologías de la Información y Comunicación”
+                        </h3>
+                        <p class="text-xs text-slate-400 font-medium uppercase tracking-wide">
+                            Pontificia Universidad Católica del Perú (PUCP)
+                        </p>
+                    </article>
+
+                    <article class="p-6 rounded-2xl bg-navy-800 border border-navy-700 hover:border-amber-500/60 transition-colors">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-xs font-bold mb-4">2011 – 2015</span>
+                        <h3 class="font-bold text-white text-base leading-snug mb-2">
+                            Bachiller en Educación, Arte y Cultura
+                        </h3>
+                        <p class="text-xs text-slate-400 font-medium uppercase tracking-wide">
+                            Escuela Nacional Superior de Folklore “José María Arguedas”
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Cursos y talleres (2020 - 2026) -->
+                <div class="bg-navy-800/70 border border-navy-700 rounded-2xl p-6 sm:p-8">
+                    <h3 class="font-display font-bold text-lg text-white mb-6 flex items-center gap-2">
+                        <i data-lucide="award" class="w-5 h-5 text-teal-400"></i>
+                        Cursos y talleres (2020 – 2026)
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- 2026 -->
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-blue-400 shrink-0 mt-0.5">2026</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Ciudadanía digital</p>
+                                <p class="text-xs text-slate-400">PERUEDUCA – Ministerio de Educación</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-blue-400 shrink-0 mt-0.5">2026</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Prácticas metacognitivas para el desarrollo del pensamiento adolescente</p>
+                                <p class="text-xs text-slate-400">PERUEDUCA – Ministerio de Educación</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-blue-400 shrink-0 mt-0.5">2026</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Tópicos de investigación I: Inteligencia artificial generativa en educación</p>
+                                <p class="text-xs text-slate-400">Maestría en Ciencias Informáticas – UNSA</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-blue-400 shrink-0 mt-0.5">2026</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Inteligencia artificial generativa para la planificación curricular</p>
+                                <p class="text-xs text-slate-400">Colegio de Profesores del Perú – Callao</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-blue-400 shrink-0 mt-0.5">2026</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Actualización docente 360°: Gestión curricular, didáctica y herramientas digitales</p>
+                                <p class="text-xs text-slate-400">ESCADE Perú</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-blue-400 shrink-0 mt-0.5">2026</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Alfabetización digital</p>
+                                <p class="text-xs text-slate-400">PERUEDUCA – Ministerio de Educación</p>
+                            </div>
+                        </div>
+
+                        <!-- 2025 -->
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-teal-400 shrink-0 mt-0.5">2025</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Planificación curricular con IA a nivel de proyectos de aprendizaje</p>
+                                <p class="text-xs text-slate-400">ESCADE Perú</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-teal-400 shrink-0 mt-0.5">2025</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Bienestar digital</p>
+                                <p class="text-xs text-slate-400">PERUEDUCA – Ministerio de Educación</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-teal-400 shrink-0 mt-0.5">2025</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Presentaciones efectivas</p>
+                                <p class="text-xs text-slate-400">PERUEDUCA – Ministerio de Educación</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-teal-400 shrink-0 mt-0.5">2025</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Design Thinking</p>
+                                <p class="text-xs text-slate-400">PERUEDUCA – Ministerio de Educación</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-teal-400 shrink-0 mt-0.5">2025</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Fundamentos de la inteligencia artificial y su aplicación en el proceso educativo</p>
+                                <p class="text-xs text-slate-400">PERUEDUCA – Ministerio de Educación</p>
+                            </div>
+                        </div>
+
+                        <!-- 2024 - 2023 -->
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-blue-400 shrink-0 mt-0.5">2024</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Aprendizaje basado en proyectos: aprender de manera interdisciplinar y contextualizada</p>
+                                <p class="text-xs text-slate-400">PERUEDUCA – Ministerio de Educación</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-blue-400 shrink-0 mt-0.5">2023</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Educación mediática</p>
+                                <p class="text-xs text-slate-400">Ministerio de Educación – Fundación Telefónica del Perú – La Caixa Foundation</p>
+                            </div>
+                        </div>
+
+                        <!-- 2022 -->
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2022</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Estrategias didácticas para las artes integradas</p>
+                                <p class="text-xs text-slate-400">Universidad Nacional de Educación “Enrique Guzmán y Valle”</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2022</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Gestión cultural</p>
+                                <p class="text-xs text-slate-400">Escuela Nacional Superior de Folklore “José María Arguedas”</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2022</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">2do Congreso Internacional de Educación disruptiva en la Era Digital</p>
+                                <p class="text-xs text-slate-400">Universidad Ricardo Palma – Pontificia Universidad Javeriana de Cali – WEMPO</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2022</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Innovación educativa. Programa de fortalecimiento de competencias pedagógicas y tecnológicas</p>
+                                <p class="text-xs text-slate-400">WEMPO Academy</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2022</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Planificación curricular en arte y cultura</p>
+                                <p class="text-xs text-slate-400">Universidad Nacional de Educación “Enrique Guzmán y Valle”</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2022</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Evaluación formativa y retroalimentación</p>
+                                <p class="text-xs text-slate-400">Gobierno Regional Amazonas / UGEL-U – IDECAP</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2022</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Integración de las TIC al diseño instruccional</p>
+                                <p class="text-xs text-slate-400">Pontificia Universidad Católica del Perú – INFOPUCP</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2022</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">HyperDocs: Guía de aprendizaje digital para la enseñanza con tecnología</p>
+                                <p class="text-xs text-slate-400">Pontificia Universidad Católica del Perú – INFOPUCP</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2022</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Uso de Microsoft Word para redacción de textos académicos</p>
+                                <p class="text-xs text-slate-400">Pontificia Universidad Católica del Perú – INFOPUCP</p>
+                            </div>
+                        </div>
+
+                        <!-- 2021-22 y 2021 -->
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-amber-400 shrink-0 mt-0.5">2021–22</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Diplomado especializado: Uso pedagógico de las TIC para la docencia</p>
+                                <p class="text-xs text-slate-400">Colegio de Profesores del Perú – CFOCAP</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2021</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Proyectos de innovación pedagógica en la modalidad a distancia para la educación básica</p>
+                                <p class="text-xs text-slate-400">Universidad Peruana Cayetano Heredia – Facultad de Educación</p>
+                            </div>
+                        </div>
+
+                        <!-- 2020 -->
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2020</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Presentaciones efectivas de alto impacto con PowerPoint y Prezi</p>
+                                <p class="text-xs text-slate-400">Pontificia Universidad Católica del Perú – INFOPUCP</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2020</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Programa de actualización en herramientas tecnológicas y su aplicación en la enseñanza virtual</p>
+                                <p class="text-xs text-slate-400">Centro de Formación Profesional e Investigación “Innovación y Desarrollo”</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2020</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Creación de exámenes virtuales con herramientas de Google Formularios y Google Classroom</p>
+                                <p class="text-xs text-slate-400">Universidad Nacional de Educación “Enrique Guzmán y Valle” – IDECAP</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2020</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Actualización e innovación pedagógica internacional para instrumentistas</p>
+                                <p class="text-xs text-slate-400">Escuela Superior de Formación Artística Pública, Bagua – PERUBANDAS</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2020</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Diseño de sesiones de aprendizaje con recursos digitales</p>
+                                <p class="text-xs text-slate-400">Universidad Peruana Cayetano Heredia – Facultad de Educación</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2020</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Cómo dictar una clase online de manera efectiva: Una forma disruptiva para aprender</p>
+                                <p class="text-xs text-slate-400">POLIESTUDIOS</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2020</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Diseño de tareas para educación online. Uso de herramientas online dentro de aula virtual. Diseño de trabajos grupales en la educación virtual</p>
+                                <p class="text-xs text-slate-400">POLIESTUDIOS</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navy-900/60 border border-navy-700/60">
+                            <span class="text-xs font-bold text-slate-400 shrink-0 mt-0.5">2020</span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">IV Congreso Nacional de Directores y Profesores de Bandas de Música del Perú</p>
+                                <p class="text-xs text-slate-400">UGEL Ventanilla – PERUBANDAS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN EXPERIENCIA LABORAL (LÍNEA DE TIEMPO)             -->
+        <!-- ========================================================= -->
+        <section id="experiencia" class="tab-section hidden py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-navy-700/60 min-h-[calc(100vh-140px)]">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-400">Trayectoria</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Experiencia laboral</h2>
+                </div>
+
+                <div class="relative border-l-2 border-navy-700 ml-3 space-y-10">
+                    <!-- Puesto 1 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-600 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-500/15 text-blue-400 text-xs font-bold mb-2">2022 – 2025</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Promotor Cultural del Programa Expresarte</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">UGEL 04 · Ministerio de Educación</p>
+                            <p class="text-sm text-slate-300">Diseño, programación y gestión en arte y cultura con estudiantes de nivel primaria y secundaria.</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 2 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-teal-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-teal-500/15 text-teal-400 text-xs font-bold mb-2">2023</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Docente</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">Escuela Nacional Superior de Folklore “José María Arguedas”</p>
+                            <p class="text-sm text-slate-300">Dirección artística y docencia en “Notación musical asistida por computador”.</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 3 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-500/15 text-blue-400 text-xs font-bold mb-2">2022 / 2024</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Docente de Informática Musical</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">Instituto de Educación Superior Tecnológico Público del Ejército – ETE “Sgto. 2do Fernando Lores Tenazoa”</p>
+                            <p class="text-sm text-slate-300">Enseñanza práctica de notación musical asistida por computador y herramientas digitales aplicadas a la música.</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 4 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-700 text-slate-300 text-xs font-bold mb-2">2022</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Educador Musical</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">Instituto de Educación Superior Pedagógico Público “María Madre”</p>
+                            <p class="text-sm text-slate-300">Enseñanza de técnica e interpretación de instrumentos musicales en el taller de música para docentes en formación de nivel inicial y primaria.</p>
+                        </div>
+                    </div>
+
+                    <!-- Puesto 5 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 border-4 border-navy-900"></span>
+                        <div class="p-6 rounded-2xl bg-navy-800 border border-navy-700">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-700 text-slate-300 text-xs font-bold mb-2">2021</span>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Promotor Cultural del Programa Expresarte</h3>
+                            <p class="text-sm font-medium text-slate-400 mb-3">UGEL 03 · Ministerio de Educación</p>
+                            <p class="text-sm text-slate-300">Diseño, programación y gestión en arte y cultura con estudiantes de nivel primaria y secundaria.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN GALERÍA DOCENTE                                   -->
+        <!-- ========================================================= -->
+        <section id="galeria" class="tab-section hidden py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-navy-700/60 bg-navy-950/40 min-h-[calc(100vh-140px)]">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Evidencia visual</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Galería docente</h2>
+                    <p class="text-sm text-slate-400 mt-1">Momentos de docencia, talleres y producción de materiales educativos. (Pronto puedes reemplazar estas tarjetas por tus enlaces de Postimages).</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Tarjeta Galería 1 -->
+                    <figure class="group rounded-2xl overflow-hidden bg-navy-800 border border-navy-700 shadow-lg">
+                        <div class="aspect-video bg-navy-900 overflow-hidden">
+                            <img src="https://placehold.co/800x450/1e293b/60a5fa?text=2024+-+Notacion+Musical+en+la+ETE"
+                                 alt="2024 - Notación musical asistida por computador en la ETE"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <figcaption class="p-5">
+                            <span class="text-xs font-bold text-blue-400">2024</span>
+                            <h3 class="font-bold text-white text-base mt-1">Notación musical asistida por computador</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Grata experiencia volver a trabajar como docente en la ETE.</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Tarjeta Galería 2 -->
+                    <figure class="group rounded-2xl overflow-hidden bg-navy-800 border border-navy-700 shadow-lg">
+                        <div class="aspect-video bg-navy-900 overflow-hidden">
+                            <img src="https://placehold.co/800x450/1e293b/2dd4bf?text=2021+-+Grabando+tutoriales+en+pandemia"
+                                 alt="2021 - Grabando tutoriales en pandemia"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <figcaption class="p-5">
+                            <span class="text-xs font-bold text-teal-400">2021</span>
+                            <h3 class="font-bold text-white text-base mt-1">Grabando tutoriales en pandemia</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">La pandemia del COVID-19 nos trajo el reto de aprender nuevas formas de enseñar.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN PROYECTOS Y RECURSOS (PUENTE AL FUTURO)           -->
+        <!-- ========================================================= -->
+        <section id="proyectos" class="tab-section hidden py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-navy-700/60 min-h-[calc(100vh-140px)]">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Ecosistema digital</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Proyectos y recursos</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Proyecto 1: Curso MuseScore 4 -->
+                    <div class="p-6 sm:p-8 rounded-2xl bg-navy-800 border border-navy-700 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-4">
+                                <i data-lucide="play-circle" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2">
+                                Laboratorio: MuseScore Studio 4
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                                Plataforma educativa con video clases y fichas de aplicación práctica para dominar la notación musical asistida por computador.
+                            </p>
+                        </div>
+                        <!-- Reemplaza '#' por la URL real de tu curso en GitHub Pages -->
+                        <a href="#" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/30 font-semibold text-sm transition-all w-full sm:w-auto self-start">
+                            Ir al curso
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Proyecto 2: Futuro Repositorio de Partituras -->
+                    <div class="p-6 sm:p-8 rounded-2xl bg-navy-800/60 border border-dashed border-navy-700 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                                    <i data-lucide="library" class="w-6 h-6"></i>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-bold uppercase">Próximamente</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-2">
+                                Repositorio de Partituras MUSICDARB
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                                Catálogo digital en preparación con arreglos gratuitos y ediciones profesionales listas para interpretación coral, escolar e instrumental.
+                            </p>
+                        </div>
+                        <button disabled class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900/60 text-slate-500 border border-navy-700 font-semibold text-sm cursor-not-allowed w-full sm:w-auto self-start">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            En desarrollo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN CONTACTO                                          -->
+        <!-- ========================================================= -->
+        <section id="contacto" class="scroll-mt-20 py-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center bg-gradient-to-br from-navy-800 to-navy-950 border border-navy-700 rounded-3xl p-8 sm:p-12 shadow-xl">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">¿Conversamos sobre un proyecto educativo o docente?</h2>
+                <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-8">
+                    Disponible para docencia superior, talleres de informática musical, asesoría en integración de TIC y gestión cultural.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <!-- Reemplaza el correo o añade tu LinkedIn cuando desees -->
+                    <a href="https://drive.google.com/file/d/1XOX_xQA5Y6v5BdkKvi_UWgoZMpbJQ2Uo/view?usp=sharing"
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Descargar CV completo
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PIE DE PÁGINA                                             -->
+    <!-- ========================================================= -->
+    <footer class="bg-navy-950 border-t border-navy-700/80 py-8 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <p>© 2026 David A. Rejas Benavides · Portafolio Docente Virtual</p>
+            <p>davidrejasb · MUSICDARB</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Sistema de pestañas (muestra una sección a la vez, igual que Google Sites)
+        function switchTab(tabId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.tab-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Mostrar la sección seleccionada
+            const target = document.getElementById(tabId);
+            if (target) {
+                target.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Actualizar estado activo de los botones de navegación (escritorio y móvil)
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const isActive = btn.dataset.tab === tabId;
+                if (btn.classList.contains('mobile-link')) {
+                    btn.classList.toggle('bg-navy-700/60', isActive);
+                    btn.classList.toggle('text-white', isActive);
+                    btn.classList.toggle('text-slate-300', !isActive);
+                } else {
+                    btn.classList.toggle('bg-navy-800', isActive);
+                    btn.classList.toggle('text-white', isActive);
+                    btn.classList.toggle('text-slate-300', !isActive);
+                }
+            });
+        }
+
+        // Conectar clics en los botones de pestañas
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchTab(btn.dataset.tab);
+            });
+        });
+
+        // Control del menú móvil
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
